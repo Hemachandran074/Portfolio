@@ -1,16 +1,12 @@
-import { useCallback, useRef, useState, type PointerEvent } from 'react'
+import { useCallback, useRef, type PointerEvent } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import ArrowLink from '../components/ArrowLink'
-import ConnectCTA from '../components/ConnectCTA'
 import MaskReveal from '../components/MaskReveal'
-import ResumeCard from '../components/ResumeCard'
 import TechIcon from '../components/TechIcon'
 import {
   education,
   organization,
-  RESUME,
-  socialLinks,
   techStack,
   type AboutEntry,
   type EntryLine,
@@ -182,17 +178,13 @@ function InteractiveIntro() {
 /**
  * About Me page (1440x2308 reference).
  * White background, centered Display/Section heading, then a left-aligned
- * content column: intro copy, Education, Organization, the tech stack grid,
- * and a centered CTA closing with "Let's Connect.".
+ * content column: intro copy, Education, Organization, and the tech stack grid.
  */
 function About() {
-  const [resumeOpen, setResumeOpen] = useState(false)
-  const closeResume = useCallback(() => setResumeOpen(false), [])
-
   return (
     <section
       id="about"
-      className="bg-page pt-about-top pb-section dark:bg-page-dark"
+      className="bg-page pt-about-top pb-about-cta dark:bg-page-dark"
     >
       {/* 906 - 2x20 padding leaves an 866px content box: the reference column
           width, and exactly wide enough for 11 icon boxes per row. */}
@@ -221,44 +213,7 @@ function About() {
             ))}
           </ul>
         </section>
-
-        <div className="mt-about-cta text-center">
-          <MaskReveal
-            as="p"
-            lines={['Want to reach out me or', 'just want to say friendly hello?']}
-            stagger={{ amount: 0.4 }}
-            className="text-callout font-medium text-ink dark:text-on-dark"
-          />
-
-          <ConnectCTA className="mt-8xl" />
-
-          <nav
-            aria-label="Elsewhere"
-            className="mt-6xl flex flex-wrap items-center justify-center gap-x-links gap-y-lg"
-          >
-            {socialLinks.map((link) => (
-              <ArrowLink
-                key={link.label}
-                href={link.href}
-                arrowClassName="size-[13px]"
-                className="text-name text-ink dark:text-on-dark underline"
-              >
-                {link.label}
-              </ArrowLink>
-            ))}
-
-            <ArrowLink
-              onClick={() => setResumeOpen(true)}
-              arrowClassName="size-[13px]"
-              className="text-name text-ink dark:text-on-dark underline"
-            >
-              {RESUME.label}
-            </ArrowLink>
-          </nav>
-        </div>
       </div>
-
-      {resumeOpen && <ResumeCard onClose={closeResume} />}
     </section>
   )
 }

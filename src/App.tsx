@@ -5,6 +5,8 @@ import SmoothScroll from './components/SmoothScroll'
 import Hero from './sections/Hero'
 import Projects from './sections/Projects'
 import About from './sections/About'
+import Blog from './sections/Blog'
+import Connect from './sections/Connect'
 import BottomBlur from './components/BottomBlur'
 
 function App() {
@@ -24,6 +26,8 @@ function App() {
       <Hero revealed={revealed} />
       <Projects />
       <About />
+      <Blog />
+      <Connect />
 
       <BottomBlur />
 

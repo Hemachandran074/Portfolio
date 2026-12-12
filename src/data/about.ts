@@ -1,7 +1,7 @@
 import fastapiIcon from '../assets/icons/fastapi.svg'
 import langchainIcon from '../assets/icons/langchain.svg'
 
-export const EMAIL = 'hello@hemachandran.dev'
+export const EMAIL = 'hemachandran074@gmail.com'
 
 /** Lives in /public, so it is served at the site root. */
 export const RESUME = {
