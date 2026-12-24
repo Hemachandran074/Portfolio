@@ -1,9 +1,12 @@
-import { useCallback, useRef, type PointerEvent } from 'react'
+import { useRef } from 'react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import ArrowLink from '../components/ArrowLink'
 import MaskReveal from '../components/MaskReveal'
 import TechIcon from '../components/TechIcon'
+import aiMeadowImg from '../assets/backgrounds/Artificial Intelligence Butterfly Meadow.png'
+import apolloImg from '../assets/backgrounds/Apollo - Gustavo Henrique.jpg'
 import {
   education,
   organization,
@@ -12,7 +15,7 @@ import {
   type EntryLine,
 } from '../data/about'
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const LINE_TONE: Record<NonNullable<EntryLine['tone']>, string> = {
   strong: 'font-semibold text-ink dark:text-on-dark',
@@ -75,102 +78,84 @@ function EntryGroup({
   )
 }
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function InteractiveIntro() {
-  const previewRef = useRef<HTMLImageElement>(null)
-  const moveX = useRef<gsap.QuickToFunc | null>(null)
-  const moveY = useRef<gsap.QuickToFunc | null>(null)
-  const tracking = useRef(false)
+  const introRef = useRef<HTMLParagraphElement>(null)
 
-  useGSAP(() => {
-    const preview = previewRef.current
-    if (!preview) return
+  useGSAP(
+    () => {
+      const root = introRef.current
+      if (!root || prefersReducedMotion()) return
 
-    gsap.set(preview, {
-      xPercent: -50,
-      yPercent: -50,
-      scale: 0.86,
-      autoAlpha: 0,
-      rotation: 0,
-    })
-    moveX.current = gsap.quickTo(preview, 'x', {
-      duration: 0.75,
-      ease: 'power3.out',
-    })
-    moveY.current = gsap.quickTo(preview, 'y', {
-      duration: 0.75,
-      ease: 'power3.out',
-    })
-  }, [])
+      const badges = root.querySelectorAll<HTMLElement>('[data-about-badge]')
+      if (badges.length === 0) return
 
-  const hidePreview = useCallback(() => {
-    if (!tracking.current) return
-    tracking.current = false
-    gsap.killTweensOf(previewRef.current, 'rotation')
-    gsap.to(previewRef.current, {
-      scale: 0.86,
-      autoAlpha: 0,
-      duration: 0.55,
-      ease: 'power2.inOut',
-      overwrite: 'auto',
-    })
-  }, [])
-
-  const updatePreview = (event: PointerEvent<HTMLSpanElement>) => {
-    if (event.pointerType !== 'mouse') return
-    const halfWidth = 75
-    const halfHeight = 110
-    const gap = 24
-    const x = Math.max(halfWidth, Math.min(event.clientX + 28, window.innerWidth - halfWidth))
-    const y = Math.max(halfHeight, Math.min(event.clientY - halfHeight - gap, window.innerHeight - halfHeight))
-
-    if (!tracking.current) {
-      tracking.current = true
-      gsap.set(previewRef.current, { x, y, rotation: 0 })
-      gsap.to(previewRef.current, {
-        scale: 1,
-        autoAlpha: 1,
-        duration: 0.65,
-        ease: 'power3.out',
-        overwrite: 'auto',
+      gsap.from(badges, {
+        scale: 0.84,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'back.out(1.4)',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: root,
+          start: 'top 82%',
+          once: true,
+        },
       })
-      gsap.to(previewRef.current, {
-        rotation: 0.7,
-        duration: 2.8,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-        overwrite: 'auto',
-      })
-    }
-
-    moveX.current?.(x)
-    moveY.current?.(y)
-  }
+    },
+    { scope: introRef },
+  )
 
   return (
-    <p className="group mt-5xl max-w-[830px] text-large text-ink dark:text-on-dark">
-      <span
-        className="cursor-default bg-[#E3DACC] px-[0.08em] py-[0.02em] text-ink dark:bg-[#3A342B] dark:text-on-dark"
-        onPointerEnter={updatePreview}
-        onPointerMove={updatePreview}
-        onPointerLeave={hidePreview}
-      >
-        I'm an AI &amp; ML engineering student
+    <p
+      ref={introRef}
+      className="mt-5xl max-w-[830px] text-large leading-[1.38] text-ink dark:text-on-dark"
+    >
+      <span className="whitespace-nowrap">
+        I&apos;m{' '}
+        <span
+          data-about-badge
+          className="mx-[0.22em] inline-block h-[2.25em] w-[2.25em] overflow-hidden rounded-[0.45em] border-2 border-[#E3DACC] bg-[#E3DACC]/40 align-middle shadow-xs transition-transform duration-300 ease-out hover:scale-105 dark:border-[#3A342B] dark:bg-[#3A342B]/40"
+        >
+          <img
+            src="/mine.png"
+            alt="Portrait of Hemachandran"
+            className="h-full w-full object-cover object-top"
+          />
+        </span>
       </span>{' '}
-      focused on turning complex technology into useful products. My work spans
-      machine learning, Generative AI, RAG, AI agents and full-stack
-      applications. I'm exploring how AI can move beyond models and become
-      part of real-world products. With a strong interest in product and web
-      design, I care about how technology looks, feels and works. I build,
-      experiment and learn at the intersection of AI, software and design.
-
-      <img
-        ref={previewRef}
-        src="/mine.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-50 hidden h-[220px] w-[150px] rounded-[22px] border-[3px] border-[#E3DACC] object-cover shadow-lg will-change-transform min-[701px]:block"
-      />
+      an AI &amp; ML engineering student focused on turning complex technology
+      into useful products. My work spans machine learning, Generative AI, RAG,
+      AI agents{' '}
+      <span
+        data-about-badge
+        className="mx-[0.18em] inline-block h-[1.42em] w-[4.45em] overflow-hidden rounded-full border border-black/10 align-middle shadow-xs transition-transform duration-300 ease-out hover:scale-105 dark:border-white/15"
+      >
+        <img
+          src={aiMeadowImg}
+          alt="Artificial Intelligence meadow illustration"
+          className="h-full w-full object-cover object-[50%_50%]"
+        />
+      </span>{' '}
+      and full-stack applications. I&apos;m exploring how AI can move beyond
+      models and become part of real-world products. With a strong interest in
+      product and web design{' '}
+      <span
+        data-about-badge
+        className="ml-[0.18em] mr-[0.06em] inline-block h-[1.42em] w-[3.75em] overflow-hidden rounded-full border border-black/10 align-middle shadow-xs transition-transform duration-300 ease-out hover:scale-105 dark:border-white/15"
+      >
+        <img
+          src={apolloImg}
+          alt="Playful retro robot monitor illustration"
+          className="h-full w-full object-cover object-[50%_44%]"
+        />
+      </span>
+      , I care about how technology looks, feels and works. I build, experiment
+      and learn at the intersection of AI, software and design.
     </p>
   )
 }
