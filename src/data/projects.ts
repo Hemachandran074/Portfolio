@@ -10,6 +10,12 @@ export type Project = {
   id: string
   /** Display/Card Title on the detail card. */
   title: string
+  /** Client or domain label shown in the caption ("• Client — Project name"). */
+  client: string
+  /** Staggered card aspect proportion. */
+  aspect: 'landscape' | 'portrait'
+  /** Optional muted looping video source; falls back to `image` when omitted. */
+  video?: string
   /** Short qualifier under the title (Body/Subtitle 13px). */
   subtitle: string
   /** One-liner used by the menu carousel. */
@@ -20,13 +26,11 @@ export type Project = {
   github: string
   /** Live deployment URL if available. */
   deployment?: string
-  /** Fills the white panel at the top of the detail card. */
+  /** Fills the media card and the white panel at the top of the detail card. */
   image: string
   imageAlt: string
   /**
    * Extra screens shown as full-width cards below the copy on the detail card.
-   * Add as many as you like — each one renders in its own white card, and the
-   * list simply grows the card taller.
    */
   gallery: { src: string; alt: string }[]
 }
@@ -39,6 +43,8 @@ export const projects: Project[] = [
   {
     id: 'TalentMap',
     title: 'TalentMap',
+    client: 'Campus Hiring',
+    aspect: 'landscape',
     subtitle: 'AI-powered campus recruitment platform',
     blurb: 'AI-powered campus recruitment platform',
     body: [
@@ -53,6 +59,8 @@ export const projects: Project[] = [
   {
     id: 'GovernIQ',
     title: 'GovernIQ',
+    client: 'AI Observability',
+    aspect: 'portrait',
     subtitle: 'Realtime observability · 2026',
     blurb: 'Traces, logs and metrics in one honest timeline.',
     body: [
@@ -71,6 +79,8 @@ export const projects: Project[] = [
   {
     id: 'hems',
     title: 'HEMS',
+    client: 'People Ops',
+    aspect: 'landscape',
     subtitle: 'HR & Employee Management System · 2026',
     blurb: 'A modern Soft SaaS dashboard managing teams, projects, and payroll.',
     body: [
@@ -86,6 +96,8 @@ export const projects: Project[] = [
   {
     id: 'cybersentry',
     title: 'CyberSentry',
+    client: 'Autonomous SOC',
+    aspect: 'portrait',
     subtitle: 'Autonomous SOC & Threat Detection Platform · 2026',
     blurb: 'Agentic security operations and deterministic threat correlation platform.',
     body: [
