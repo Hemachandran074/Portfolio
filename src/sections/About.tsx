@@ -91,21 +91,44 @@ function InteractiveIntro() {
       if (!root || prefersReducedMotion()) return
 
       const badges = root.querySelectorAll<HTMLElement>('[data-about-badge]')
+      const images = root.querySelectorAll<HTMLImageElement>('[data-about-badge] img')
       if (badges.length === 0) return
 
-      gsap.from(badges, {
-        scale: 0.84,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: 'back.out(1.4)',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 82%',
-          once: true,
+      gsap.fromTo(
+        badges,
+        { clipPath: 'inset(0% 0% 100% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.85,
+          stagger: 0.14,
+          ease: 'power3.out',
+          clearProps: 'clipPath',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top 82%',
+            once: true,
+          },
         },
-      })
+      )
+
+      if (images.length > 0) {
+        gsap.fromTo(
+          images,
+          { yPercent: -18 },
+          {
+            yPercent: 0,
+            duration: 0.85,
+            stagger: 0.14,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        )
+      }
     },
     { scope: introRef },
   )
